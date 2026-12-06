@@ -377,5 +377,109 @@ async function copy(t){
 }
 document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>copy(b.dataset.hex));
 </script>
+  document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>copy(b.dataset.hex));
+</script>
+
+<!-- BOTÃO DE SOM AMBIENTE BREEZY 7 YEARS -->
+<button id="bz-audio-btn" aria-label="Ativar som ambiente"
+  style="position:fixed; bottom:22px; left:22px; z-index:999; display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:9999px; background:rgba(11,57,84,0.85); backdrop-filter:blur(12px); border:1px solid rgba(118,215,196,0.35); color:#F4F9F9; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; cursor:pointer; box-shadow:0 10px 25px rgba(0,0,0,0.35); transition:all 0.3s ease;">
+  <span id="bz-wave-icon" style="display:inline-flex; align-items:center; gap:2px; height:14px;">
+    <i style="width:2px; height:6px; background:#76D7C4; border-radius:2px; transition:0.3s;"></i>
+    <i style="width:2px; height:12px; background:#76D7C4; border-radius:2px; transition:0.3s;"></i>
+    <i style="width:2px; height:8px; background:#76D7C4; border-radius:2px; transition:0.3s;"></i>
+  </span>
+  <span id="bz-audio-label">Brisa Sonora · 7 Years</span>
+</button>
+
+<style>
+  @keyframes bzEqualizer {
+    0%, 100% { height: 4px; }
+    50% { height: 14px; }
+  }
+  .bz-playing #bz-wave-icon i:nth-child(1) { animation: bzEqualizer 0.9s infinite ease-in-out; }
+  .bz-playing #bz-wave-icon i:nth-child(2) { animation: bzEqualizer 0.6s infinite ease-in-out 0.2s; }
+  .bz-playing #bz-wave-icon i:nth-child(3) { animation: bzEqualizer 0.8s infinite ease-in-out 0.4s; }
+</style>
+
+<script>
+  (function() {
+    let ctx = null, isPlaying = false, masterGain = null;
+    const btn = document.getElementById('bz-audio-btn');
+    const label = document.getElementById('bz-audio-label');
+
+    function startBreezeAudio() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 2);
+      masterGain.connect(ctx.destination);
+
+      const bufferSize = 2 * ctx.sampleRate;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.035;
+        b6 = white * 0.115926;
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 340;
+
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.12;
+      lfoGain.gain.value = 160;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+
+      [174.61, 220.00, 261.63, 329.63].forEach(freq => {
+        const osc = ctx.createOscillator();
+        const oscGain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        oscGain.gain.value = 0.04;
+        osc.connect(oscGain);
+        oscGain.connect(masterGain);
+        osc.start();
+      });
+
+      whiteNoise.connect(filter);
+      filter.connect(masterGain);
+      whiteNoise.start();
+      lfo.start();
+    }
+
+    btn.addEventListener('click', () => {
+      if (!isPlaying) {
+        if (!ctx) startBreezeAudio();
+        else ctx.resume();
+        isPlaying = true;
+        btn.classList.add('bz-playing');
+        label.textContent = 'Brisa Ativa · Pausar';
+      } else {
+        ctx.suspend();
+        isPlaying = false;
+        btn.classList.remove('bz-playing');
+        label.textContent = 'Brisa Sonora · 7 Years';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
+
 </body>
 </html>
