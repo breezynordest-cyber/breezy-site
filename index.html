@@ -375,9 +375,7 @@ async function copy(t){
   catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
   say("HEX "+t+" copiado");
 }
-document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>copy(b.dataset.hex));
-</script>
-  document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>copy(b.dataset.hex));
+   document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>copy(b.dataset.hex));
 </script>
 
 <!-- BOTÃO DE SOM AMBIENTE BREEZY 7 YEARS -->
