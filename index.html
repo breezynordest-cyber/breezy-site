@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BREEZY · Marcas em movimento — João Pessoa, PB</title>
+<meta name="description" content="Landing pages no domínio próprio, posicionamento e dados para kite, turismo de natureza e saúde. BREEZY Media Martech Agency, 7 Years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@800&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --breezy-color-white:#FFFFFF;
+  --breezy-color-ice:#F4F5F7;
+  --breezy-color-carbon:#0B0F17;
+  --breezy-color-text-muted:rgba(11,15,23,.7);
+  --breezy-color-silver-light:#CBD5E1;
+  --breezy-color-silver:#94A3B8;
+  --breezy-color-accent-aqua:#00A896;
+  --breezy-color-brand-cobalt:#110F86;
+  --breezy-color-action:#FF5A36;
+  --breezy-font-display:'Syne',sans-serif;
+  --breezy-font-body:'DM Sans',sans-serif;
+  --breezy-font-brand:'Outfit',sans-serif;
+  --breezy-ease-wind:cubic-bezier(.16,1,.3,1);
+  --cut:3.5vw;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--breezy-color-white)}
+body{margin:0;background:var(--breezy-color-white);color:var(--breezy-color-carbon);font:400 1.0625rem/1.6 var(--breezy-font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--breezy-color-accent-aqua);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.ice{background:var(--breezy-color-ice)}
+.t{font:800 clamp(2rem,5.5vw,3.8rem)/.98 var(--breezy-font-display);text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.sub{color:var(--breezy-color-text-muted);max-width:52ch;margin-top:1rem}
+.dg{position:relative;clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%);margin-top:calc(var(--cut) * -1);padding-top:calc(var(--cut) + clamp(3rem,7vw,5.5rem));padding-bottom:clamp(3rem,7vw,5.5rem)}
+
+/* botões */
+.bz-btn-primary,.bz-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.8rem 1.7rem;border-radius:.2rem;font:700 1rem var(--breezy-font-body);text-decoration:none;cursor:pointer;border:0;transition:transform .5s var(--breezy-ease-wind),background .3s,color .3s}
+.bz-btn-primary{background:var(--breezy-color-action);color:var(--breezy-color-carbon);clip-path:polygon(0 0,100% 0,calc(100% - .6rem) 100%,0 100%);padding-right:2.1rem}
+.bz-btn-primary:hover{transform:translateX(3px)}
+.bz-btn-secondary{background:transparent;color:inherit;border:1.5px solid currentColor}
+.bz-btn-secondary:hover{background:var(--breezy-color-carbon);color:#fff;border-color:var(--breezy-color-carbon)}
+.go{font-weight:700;text-decoration:none;border-bottom:2px solid var(--breezy-color-accent-aqua);padding-bottom:.2rem;white-space:nowrap}
+.go:hover{border-color:var(--breezy-color-carbon)}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font:500 .88rem var(--breezy-font-body);color:var(--breezy-color-text-muted)}
+.tag::before{content:"";width:1.6rem;height:2px;background:var(--breezy-color-accent-aqua)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--breezy-color-silver-light);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.35rem var(--breezy-font-brand);letter-spacing:-.02em}
+.brand svg{width:2.9rem;height:auto;flex:none}
+.brand svg .c{fill:var(--breezy-color-brand-cobalt)}
+.brand svg .t{fill:none;stroke:var(--breezy-color-accent-aqua);stroke-width:1.6;stroke-linecap:round}
+.nav ul{display:flex;gap:2.25rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav ul a:hover{text-decoration:underline;text-decoration-color:var(--breezy-color-accent-aqua);text-decoration-thickness:2px;text-underline-offset:6px}
+.nav .bz-btn-primary{min-height:2.75rem;padding:.5rem 1.5rem .5rem 1.25rem;font-size:.95rem}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(4rem,10vw,8.5rem) 0 clamp(6rem,12vw,10rem)}
+.spinwrap{position:absolute;right:-12%;top:50%;width:min(85vw,820px);transform:translateY(-50%);pointer-events:none}
+.spin{transform-origin:0 0;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative}
+h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-transform:uppercase;letter-spacing:-.035em;margin:1.2rem 0 0;max-width:9ch}
+.hero .sub{font-size:1.2rem;max-width:44ch;margin-top:1.75rem}
+.hero .bz-btn-primary{margin-top:2rem}
+
+/* territórios */
+.terr{display:grid;gap:0;grid-template-columns:1fr}
+@media(min-width:800px){.terr{grid-template-columns:repeat(3,1fr)}}
+.terr div{padding:1.5rem 1.5rem 1.5rem 0;border-top:1px solid var(--breezy-color-silver)}
+.terr b{display:block;font:800 1.2rem var(--breezy-font-display);text-transform:uppercase;margin-bottom:.4rem}
+.terr p{color:var(--breezy-color-text-muted)}
+
+/* linhas */
+.lines-head{padding-bottom:2.5rem}
+.band{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--breezy-color-silver-light)}
+.band::after{content:"";position:absolute;right:-1rem;top:0;bottom:0;width:9rem;background:repeating-linear-gradient(115deg,var(--breezy-color-silver-light) 0 1px,transparent 1px 14px);clip-path:polygon(45% 0,100% 0,55% 100%,0 100%);pointer-events:none}
+.band .wrap{position:relative;z-index:1;display:grid;gap:1.25rem 3rem;align-items:end;grid-template-columns:1fr}
+@media(min-width:860px){.band .wrap{grid-template-columns:1.1fr 1fr auto}}
+.band h3{font:800 clamp(3.5rem,11vw,8rem)/.88 var(--breezy-font-display);letter-spacing:-.03em;margin:0}
+.band .k{font-weight:700;color:var(--breezy-color-accent-aqua);margin-top:.6rem}
+.band p.d{color:var(--breezy-color-text-muted)}
+
+/* campanha */
+.camp{background:var(--breezy-color-ice);padding:clamp(3rem,7vw,5.5rem) 0;overflow:hidden}
+.camp .wrap{display:grid;gap:2rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:900px){.camp .wrap{grid-template-columns:1.05fr 1fr;gap:0}}
+.card{position:relative;z-index:2;background:var(--breezy-color-carbon);color:#fff;padding:clamp(1.75rem,4vw,3rem);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%)}
+@media(min-width:900px){.card{margin-right:-4rem}}
+.card .tag{color:var(--breezy-color-silver-light)}
+.card h2{font:800 clamp(3rem,8vw,5.5rem)/.9 var(--breezy-font-display);text-transform:uppercase;margin:1rem 0 .25rem}
+.card p{color:var(--breezy-color-silver-light)}
+.coupon{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.5rem;padding:1rem 1.25rem;border:1.5px dashed var(--breezy-color-silver)}
+.coupon b{font:800 1.8rem var(--breezy-font-display);letter-spacing:.04em}
+.coupon .bz-btn-secondary{min-height:2.5rem;padding:.4rem 1.1rem;color:#fff;border-color:var(--breezy-color-silver)}
+.coupon .bz-btn-secondary:hover{background:#fff;color:var(--breezy-color-carbon)}
+.card .go{display:inline-block;margin-top:1.5rem;color:#fff}
+.vis{position:relative;aspect-ratio:1/1;max-width:34rem;width:100%;justify-self:end}
+.vis::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,var(--breezy-color-silver-light),var(--breezy-color-silver));clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.vis::after{content:"";position:absolute;left:5%;top:0;bottom:0;width:7%;background:var(--breezy-color-carbon);clip-path:polygon(60% 0,100% 0,40% 100%,0 100%)}
+.vis img{position:absolute;inset:1.5rem 0 1.5rem 12%;width:88%;height:calc(100% - 3rem);object-fit:cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+
+/* vitrine */
+.lab{margin-bottom:2.5rem}
+.pj{display:grid;gap:1.5rem 3rem;align-items:center;grid-template-columns:1fr;padding:2rem 0;border-top:1px solid var(--breezy-color-silver-light)}
+@media(min-width:860px){.pj{grid-template-columns:1.3fr 1fr}.pj:nth-of-type(even) .pn{order:-1}}
+.pn{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--breezy-color-ice),var(--breezy-color-silver-light));overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%)}
+.pn::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(11,15,23,.08) 22px 23px)}
+.pn span{position:absolute;left:1rem;bottom:1rem;background:#fff;padding:.35rem .8rem;font-size:.85rem;font-weight:500}
+.pj h3{font:800 clamp(1.8rem,4vw,2.8rem)/1 var(--breezy-font-display);text-transform:uppercase;margin:.6rem 0 .5rem}
+.st{font-size:.9rem;font-weight:700;color:var(--breezy-color-accent-aqua)}
+.st.w{color:var(--breezy-color-text-muted)}
+.pj p{color:var(--breezy-color-text-muted)}
+.pj .go{display:inline-block;margin-top:1rem}
+
+/* história */
+.hist{display:grid;gap:3rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.hist{grid-template-columns:1.2fr .8fr}}
+.hist .th{max-width:18rem;aspect-ratio:1/1;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 85%,85% 100%,0 100%);margin-top:1.75rem}
+.auth{display:grid;gap:2.5rem;margin-top:clamp(3rem,6vw,4.5rem);align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.auth{grid-template-columns:.9fr 1.1fr}}
+.auth figure{margin:0}
+.auth figure img{width:100%;clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 92%)}
+.auth figcaption{font-size:.9rem;color:var(--breezy-color-text-muted);margin-top:.6rem}
+.cr div{padding:1rem 0;border-top:1px solid var(--breezy-color-silver-light)}
+.cr b{display:block}
+.cr span{color:var(--breezy-color-text-muted)}
+
+/* contato */
+.fim .wrap{display:grid;gap:1.5rem 2rem;align-items:center;grid-template-columns:auto 1fr}
+.av{width:5rem;height:5rem;border-radius:50%;object-fit:cover;border:2px solid var(--breezy-color-silver-light)}
+.fim .bz-btn-primary{grid-column:1/-1;justify-self:start}
+@media(min-width:760px){.fim .wrap{grid-template-columns:auto 1fr auto}.fim .bz-btn-primary{grid-column:auto}}
+footer{background:var(--breezy-color-white);border-top:1px solid var(--breezy-color-silver-light);padding:2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom,0px));font-size:.95rem;color:var(--breezy-color-text-muted)}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.foot .brand{color:var(--breezy-color-carbon)}
+.foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+
+/* gaveta */
+.ov{position:fixed;inset:0;background:rgba(11,15,23,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:90}
+.ov.on{opacity:1;visibility:visible}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(30rem,100%);background:#fff;z-index:100;transform:translateX(100%);visibility:hidden;transition:transform .5s var(--breezy-ease-wind),visibility .5s;border-left:1px solid var(--breezy-color-silver-light)}
+.dr.on{transform:none;visibility:visible}
+.dr form{display:flex;flex-direction:column;height:100%}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.5rem 1rem;border-bottom:1px solid var(--breezy-color-silver-light)}
+.dh h2{font:800 1.5rem var(--breezy-font-display);text-transform:uppercase;margin:0}
+.x{width:2.75rem;height:2.75rem;border:1px solid var(--breezy-color-silver-light);background:#fff;font-size:1.1rem;cursor:pointer;border-radius:50%}
+.db{flex:1;overflow:auto;padding:0 1.5rem 1rem}
+fieldset{border:0;padding:0;margin:1.5rem 0 0;min-width:0}
+legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
+.opts{display:grid;gap:.5rem}
+.opts.row{display:flex;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;border:1px solid var(--breezy-color-silver-light);border-radius:.2rem;cursor:pointer;font-size:.97rem}
+.opt:has(input:checked){border-color:var(--breezy-color-carbon);background:var(--breezy-color-ice)}
+.opt input{accent-color:var(--breezy-color-accent-aqua);width:1.1rem;height:1.1rem;margin:0}
+.fld{display:block;margin-top:.8rem;font-size:.9rem;font-weight:500}
+.fld input,.cr2 input{width:100%;margin-top:.3rem;min-height:2.9rem;padding:.6rem .85rem;font:400 1rem var(--breezy-font-body);border:1px solid var(--breezy-color-silver);border-radius:.2rem;background:#fff;color:inherit}
+.cr2{display:flex;gap:.5rem}
+.cr2 input{margin:0;text-transform:uppercase}
+.cr2 .bz-btn-secondary{min-height:2.9rem;padding:.5rem 1.2rem}
+.cs{margin-top:.6rem;font-size:.92rem;min-height:1.4rem}
+.cs.ok{color:#00574E;background:#E5F6F3;border-left:3px solid var(--breezy-color-accent-aqua);padding:.5rem .75rem}
+.cs.err{color:#8A2A12}
+.df{padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--breezy-color-silver-light)}
+.df .bz-btn-primary{width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#topo" aria-label="BREEZY, início"><svg viewBox="0 0 100 61" aria-hidden="true"><path class="c" d="M50 .5C44 8 33 11.5 21 15 10 18.5 3 25 .4 31.6 5 24 13 21.8 23 21.4 33 21 40 23.5 45 31L50 34Z"/><path class="c" transform="matrix(-1 0 0 1 100 0)" d="M50 .5C44 8 33 11.5 21 15 10 18.5 3 25 .4 31.6 5 24 13 21.8 23 21.4 33 21 40 23.5 45 31L50 34Z"/><path class="t" d="M1.2 34.6C6 27.5 14 25 23 24.8 32 24.6 41 28 44 39"/><path class="t" transform="matrix(-1 0 0 1 100 0)" d="M1.2 34.6C6 27.5 14 25 23 24.8 32 24.6 41 28 44 39"/><path class="c" d="M45 31C49 40 46.5 46.5 41.5 50.5 38.5 53 36.5 56 36 59.5 40 56 46 53.5 50 47.5 52.5 43 51.5 38 50.5 34Z"/><path class="t" d="M53 38C53.5 45 50.5 50.5 45.5 54 42 56.5 40.2 58.5 39.2 60"/></svg>BREEZY</a>
+    <ul>
+      <li><a href="#territorios">Territórios</a></li>
+      <li><a href="#linhas">Linhas</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#7-years">7 Years</a></li>
+    </ul>
+    <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="spinwrap" aria-hidden="true">
+    <svg viewBox="-400 -400 800 800"><g class="spin">
+      <defs><path id="bl" d="M0 0L380-70 392-18Z"/></defs>
+      <g fill="#CBD5E1" fill-opacity=".28" stroke="#94A3B8" stroke-width="1">
+        <use href="#bl"/><use href="#bl" transform="rotate(45)"/><use href="#bl" transform="rotate(90)"/><use href="#bl" transform="rotate(135)"/><use href="#bl" transform="rotate(180)"/><use href="#bl" transform="rotate(225)"/><use href="#bl" transform="rotate(270)"/><use href="#bl" transform="rotate(315)"/>
+      </g>
+      <circle r="395" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+      <path d="M0-340A340 340 0 0 1 240-240" fill="none" stroke="#00A896" stroke-width="2.5"/>
+    </g></svg>
+  </div>
+  <div class="wrap">
+    <span class="tag">BREEZY · 7 Years · João Pessoa, PB</span>
+    <h1>Marcas em movimento.</h1>
+    <p class="sub">Posicionamento, landing pages no seu domínio próprio e dados para kite, turismo de natureza e saúde.</p>
+    <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
+  </div>
+</section>
+
+<section id="territorios" class="ice dg">
+  <div class="wrap terr">
+    <div><b>Kitesurf</b><p>Reservas diretas e estética profissional para escolas e instrutores.</p></div>
+    <div><b>Turismo de natureza</b><p>Mais reservas diretas e menos comissão de intermediários.</p></div>
+    <div><b>Saúde &amp; wellness</b><p>Autoridade ética e agenda recorrente para clínicas e profissionais.</p></div>
+  </div>
+</section>
+
+<section id="linhas" class="dg" style="padding-bottom:0">
+  <div class="wrap lines-head"><h2 class="t">Três linhas. Um fluxo.</h2></div>
+  <article class="band"><div class="wrap">
+    <div><h3>Start</h3><p class="k">Presença &amp; Domínio .com.br</p></div>
+    <p class="d">Landing page mobile-first no seu domínio, bio estratégica e WhatsApp pronto para atender.</p>
+    <a class="go" href="#iniciar" data-open="start">Explorar &amp; Contratar →</a>
+  </div></article>
+  <article class="band ice"><div class="wrap">
+    <div><h3>Pattern</h3><p class="k">Crescimento &amp; Território</p></div>
+    <p class="d">Google Meu Negócio, diretórios do setor, gestão contínua e tráfego para dominar sua região.</p>
+    <a class="go" href="#iniciar" data-open="pattern">Explorar &amp; Contratar →</a>
+  </div></article>
+  <article class="band"><div class="wrap">
+    <div><h3>Flow</h3><p class="k">Dados &amp; Inteligência</p></div>
+    <p class="d">CRM, automações, triagem por IA no WhatsApp e dashboards para decidir com números.</p>
+    <a class="go" href="#iniciar" data-open="flow">Explorar &amp; Contratar →</a>
+  </div></article>
+</section>
+
+<section class="camp" id="campanha">
+  <div class="wrap">
+    <div class="card">
+      <span class="tag">7 Years · Condição especial de abertura</span>
+      <h2>7 Years</h2>
+      <p>Comemore com a gente: use o cupom no seu pedido e ative a condição especial de abertura.</p>
+      <div class="coupon"><b>BREEZY7</b><button type="button" class="bz-btn-secondary" id="copy">Copiar cupom</button></div>
+      <a class="go" href="#iniciar" data-open="" data-cupom>Aplicar no meu pedido →</a>
+    </div>
+    <div class="vis"><img src="selo-breezy.jpeg" alt="Theo, mascote vivo do estúdio BREEZY" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="projetos" class="dg">
+  <div class="wrap">
+    <span class="tag lab">BREEZY Lab · Ecossistema em desenvolvimento contínuo</span>
+    <h2 class="t" style="margin-bottom:2rem">Projetos no ar</h2>
+    <article class="pj"><div class="pn"><span>draanapaularegenera.com.br</span></div><div><span class="st">No ar</span><h3>Dra. Ana Paula</h3><p>Fisioterapia Regenerativa · São Paulo, SP</p><a class="go" href="https://draanapaularegenera.com.br" target="_blank" rel="noopener">Ver projeto no ar ↗</a></div></article>
+    <article class="pj"><div class="pn"><span>deupraiacroche.com.br</span></div><div><span class="st">No ar</span><h3>Deu Praia</h3><p>Moda Praia Artesanal · Alter do Chão, PA</p><a class="go" href="https://deupraiacroche.com.br" target="_blank" rel="noopener">Ver projeto no ar ↗</a></div></article>
+    <article class="pj"><div class="pn"><span>Em construção</span></div><div><span class="st w">Piloto em andamento</span><h3>Barbearia Wellness</h3><p>Posicionamento local e presença digital.</p></div></article>
+    <article class="pj"><div class="pn"><span>Conceito</span></div><div><span class="st w">Estudo de conceito</span><h3>Kitesurf · Antes &amp; Depois</h3><p>Transformação visual e digital para escolas e instrutores de kite.</p></div></article>
+  </div>
+</section>
+
+<section id="7-years" class="ice dg">
+  <div class="wrap">
+    <div class="hist">
+      <div>
+        <span class="tag">7 Years · Do Freezy ao Breezy</span>
+        <h2 class="t" style="margin-top:1rem">Do Freezy ao Breezy</h2>
+        <p class="sub">Deixamos o ritmo exaustivo de São Paulo pela fluidez do litoral, em João Pessoa. A Arraia é o símbolo da marca, que navega com inteligência e sem esforço. O Theo é o mascote vivo do estúdio.</p>
+      </div>
+      <img class="th" src="selo-breezy.jpeg" alt="Theo, parceiro de estúdio da BREEZY" loading="lazy">
+    </div>
+    <div class="auth" id="autoridade">
+      <figure><img src="premio-porto.jpeg" alt="Jonas Caldas recebendo o troféu da Maratona da Inovação" loading="lazy"><figcaption>Maratona de Inovação Porto Seguro: 1º lugar.</figcaption></figure>
+      <div class="cr">
+        <div><b>Jonas Caldas · fundador</b><span>Quase uma década em operações digitais e interfaces de BOT.</span></div>
+        <div><b>PUC-SP</b><span>Publicidade e Ciências do Futuro.</span></div>
+        <div><b>MBA USP/Esalq</b><span>Marketing Orientado a Dados e IA.</span></div>
+        <div><b>1º lugar · Maratona Porto Seguro</b><span>Inovação reconhecida na prática.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fim" style="padding:clamp(3rem,7vw,5rem) 0">
+  <div class="wrap">
+    <img class="av" src="selo-breezy.jpeg" alt="Theo" loading="lazy">
+    <div><h2 class="t" style="font-size:clamp(1.6rem,4vw,2.6rem)">Vamos entrar em movimento</h2><p class="sub" style="margin-top:.5rem">Comece com um áudio diagnóstico de 40 segundos.</p></div>
+    <a class="bz-btn-primary" href="#iniciar" data-open="audio">Iniciar Projeto</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#topo" aria-label="BREEZY, início"><svg viewBox="0 0 100 61" aria-hidden="true"><path class="c" d="M50 .5C44 8 33 11.5 21 15 10 18.5 3 25 .4 31.6 5 24 13 21.8 23 21.4 33 21 40 23.5 45 31L50 34Z"/><path class="c" transform="matrix(-1 0 0 1 100 0)" d="M50 .5C44 8 33 11.5 21 15 10 18.5 3 25 .4 31.6 5 24 13 21.8 23 21.4 33 21 40 23.5 45 31L50 34Z"/><path class="t" d="M1.2 34.6C6 27.5 14 25 23 24.8 32 24.6 41 28 44 39"/><path class="t" transform="matrix(-1 0 0 1 100 0)" d="M1.2 34.6C6 27.5 14 25 23 24.8 32 24.6 41 28 44 39"/><path class="c" d="M45 31C49 40 46.5 46.5 41.5 50.5 38.5 53 36.5 56 36 59.5 40 56 46 53.5 50 47.5 52.5 43 51.5 38 50.5 34Z"/><path class="t" d="M53 38C53.5 45 50.5 50.5 45.5 54 42 56.5 40.2 58.5 39.2 60"/></svg>BREEZY</a>
+    <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
+    <nav aria-label="Rodapé">
+      <a href="https://instagram.com/breezycrew" target="_blank" rel="noopener">@breezycrew</a>
+      <a href="#" data-prog>Programa Do Freezy ao Breezy</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
+  <form id="order">
+    <div class="dh"><h2 id="dt">Iniciar projeto</h2><button type="button" class="x" id="close" aria-label="Fechar">✕</button></div>
+    <div class="db">
+      <fieldset><legend>1. Linha</legend><div class="opts">
+        <label class="opt"><input type="radio" name="line" value="start" checked>Start · Landing Page + Domínio Próprio + Bio</label>
+        <label class="opt"><input type="radio" name="line" value="pattern">Pattern · Escala Local</label>
+        <label class="opt"><input type="radio" name="line" value="flow">Flow · Dados &amp; IA</label>
+        <label class="opt"><input type="radio" name="line" value="audio">Áudio Diagnóstico de 40s</label>
+      </div></fieldset>
+      <fieldset><legend>2. Território</legend><div class="opts row">
+        <label class="opt"><input type="radio" name="terr" value="Kitesurf" checked>Kitesurf</label>
+        <label class="opt"><input type="radio" name="terr" value="Turismo de Natureza">Turismo de Natureza</label>
+        <label class="opt"><input type="radio" name="terr" value="Saúde & Wellness">Saúde &amp; Wellness</label>
+        <label class="opt"><input type="radio" name="terr" value="Outro">Outro</label>
+      </div></fieldset>
+      <fieldset><legend>3. Dados rápidos</legend>
+        <label class="fld">Nome<input name="nome" required autocomplete="name"></label>
+        <label class="fld">Instagram<input name="ig" placeholder="@seuperfil" autocapitalize="none"></label>
+        <label class="fld">Domínio .com.br desejado<input name="dom" placeholder="suamarca.com.br" autocapitalize="none"></label>
+      </fieldset>
+      <fieldset><legend>4. Cupom promocional</legend>
+        <div class="cr2"><input id="coupon" placeholder="BREEZY7" aria-label="Cupom" autocapitalize="characters"><button type="button" class="bz-btn-secondary" id="apply">Aplicar</button></div>
+        <p class="cs" id="cs" role="status" aria-live="polite"></p>
+      </fieldset>
+    </div>
+    <div class="df"><button type="submit" class="bz-btn-primary">Enviar pedido no WhatsApp</button></div>
+  </form>
+</aside>
+
+<script>
+const WA="5583996679248";
+const LINES={start:"Start (Landing Page + Domínio Próprio + Bio)",pattern:"Pattern (Escala Local)",flow:"Flow (Dados & IA)",audio:"Áudio Diagnóstico de 40s"};
+const CUPONS={BREEZY7:"Condição especial de abertura aplicada."}; // edite o benefício aqui
+const $=s=>document.querySelector(s),dr=$("#drawer"),ov=$("#ov"),f=$("#order"),cp=$("#coupon"),cs=$("#cs");
+let coupon=null,last=null;
+function applyCoupon(){
+  const c=cp.value.trim().toUpperCase();cp.value=c;
+  if(CUPONS[c]){coupon=c;cs.className="cs ok";cs.textContent="Cupom "+c+" ativado. "+CUPONS[c]}
+  else{coupon=null;cs.className="cs err";cs.textContent=c?"Cupom inválido. Confira o código.":"Digite um cupom para aplicar."}
+}
+function openDrawer(line,useCoupon){
+  last=document.activeElement;
+  if(line)f.elements.line.value=line;
+  if(useCoupon){cp.value="BREEZY7";applyCoupon()}
+  dr.classList.add("on");ov.classList.add("on");dr.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";$("#close").focus();
+}
+function closeDrawer(){
+  dr.classList.remove("on");ov.classList.remove("on");dr.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";if(last)last.focus();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-open]");
+  if(t){e.preventDefault();openDrawer(t.dataset.open,t.hasAttribute("data-cupom"))}
+  if(e.target.closest("[data-prog]")){e.preventDefault();window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Quero conhecer o Programa Do Freezy ao Breezy para profissionais em transição de carreira."),"_blank","noopener")}
+});
+ov.onclick=closeDrawer;$("#close").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("on"))closeDrawer()});
+$("#apply").onclick=applyCoupon;
+cp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoupon()}});
+$("#copy").onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText("BREEZY7")}
+  catch(_){const a=document.createElement("textarea");a.value="BREEZY7";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(__){}a.remove()}
+  b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar cupom",2000);
+};
+f.onsubmit=e=>{
+  e.preventDefault();
+  if(cp.value.trim()&&!coupon)applyCoupon();
+  const d=new FormData(f),ig=(d.get("ig")||"").trim().replace(/^@+/,""),dom=(d.get("dom")||"").trim();
+  const msg=["Olá, BREEZY! Quero iniciar um projeto.","",
+    "Linha: "+LINES[d.get("line")],"Território: "+d.get("terr"),
+    "Nome: "+d.get("nome").trim(),"Instagram: "+(ig?"@"+ig:"não informado"),
+    "Domínio desejado: "+(dom||"a definir"),
+    "Cupom: "+(coupon?coupon+" (aplicado)":"nenhum")].join("\n");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+</script>
+</body>
+</html>
