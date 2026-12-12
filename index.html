@@ -8,22 +8,22 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
 :root{
   color-scheme:light;
   --breezy-color-white:#FFFFFF;
-  --breezy-color-ice:#F4F5F7;
-  --breezy-color-carbon:#0B0F17;
-  --breezy-color-text-muted:rgba(11,15,23,.7);
+  --breezy-color-ice:#F8F7F4;
+  --breezy-color-carbon:#052233;
+  --breezy-color-text-muted:rgba(5,34,51,.7);
   --breezy-color-silver-light:#CBD5E1;
   --breezy-color-silver:#94A3B8;
   --breezy-color-accent-aqua:#00A896;
-  --breezy-color-brand-cobalt:#0B0F17; /* Atualizado para o novo preto carbono */
+  --breezy-color-brand-cobalt:#110F86;--breezy-color-gold:#D4AF37;--breezy-color-mint:#76D7C4;
   --breezy-color-action:#FF5A36;
-  --breezy-font-display:'Space Grotesk',sans-serif; /* Títulos técnicos estilo Reedin */
-  --breezy-font-body:'Plus Jakarta Sans',sans-serif; /* Textos e menus limpos */
-  --breezy-font-brand:'Plus Jakarta Sans',sans-serif;
+  --breezy-font-display:'Syne',sans-serif;
+  --breezy-font-body:'DM Sans',sans-serif;
+  --breezy-font-brand:'Outfit',sans-serif;
   --breezy-ease-wind:cubic-bezier(.16,1,.3,1);
   --cut:3.5vw;
 }
@@ -67,7 +67,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 .spin{transform-origin:0 0;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .wrap{position:relative}
-h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-transform:uppercase;letter-spacing:-.035em;margin:1.2rem 0 0;max-width:9ch}
+h1{font:800 clamp(2.4rem,8.8vw,7.2rem)/.92 var(--breezy-font-display);text-transform:uppercase;letter-spacing:-.02em;margin:1.2rem 0 0;max-width:12ch}
 .hero .sub{font-size:1.2rem;max-width:44ch;margin-top:1.75rem}
 .hero .bz-btn-primary{margin-top:2rem}
 
@@ -84,7 +84,7 @@ h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-tra
 .band::after{content:"";position:absolute;right:-1rem;top:0;bottom:0;width:9rem;background:repeating-linear-gradient(115deg,var(--breezy-color-silver-light) 0 1px,transparent 1px 14px);clip-path:polygon(45% 0,100% 0,55% 100%,0 100%);pointer-events:none}
 .band .wrap{position:relative;z-index:1;display:grid;gap:1.25rem 3rem;align-items:end;grid-template-columns:1fr}
 @media(min-width:860px){.band .wrap{grid-template-columns:1.1fr 1fr auto}}
-.band h3{font:800 clamp(3.5rem,11vw,8rem)/.88 var(--breezy-font-display);letter-spacing:-.03em;margin:0}
+.band h3{font:800 clamp(2.6rem,7vw,5rem)/.92 var(--breezy-font-display);letter-spacing:-.02em;margin:0}
 .band .k{font-weight:700;color:var(--breezy-color-accent-aqua);margin-top:.6rem}
 .band p.d{color:var(--breezy-color-text-muted)}
 
@@ -92,10 +92,10 @@ h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-tra
 .camp{background:var(--breezy-color-ice);padding:clamp(3rem,7vw,5.5rem) 0;overflow:hidden}
 .camp .wrap{display:grid;gap:2rem;align-items:center;grid-template-columns:1fr}
 @media(min-width:900px){.camp .wrap{grid-template-columns:1.05fr 1fr;gap:0}}
-.card{position:relative;z-index:2;background:var(--breezy-color-carbon);color:#fff;padding:clamp(1.75rem,4vw,3rem);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%)}
+.card{position:relative;z-index:2;background:var(--breezy-color-brand-cobalt);color:#fff;padding:clamp(1.75rem,4vw,3rem);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%)}
 @media(min-width:900px){.card{margin-right:-4rem}}
-.card .tag{color:var(--breezy-color-silver-light)}
-.card h2{font:800 clamp(3rem,8vw,5.5rem)/.9 var(--breezy-font-display);text-transform:uppercase;margin:1rem 0 .25rem}
+.card .tag{color:var(--breezy-color-silver-light)}.card .tag::before,.card .go{border-color:var(--breezy-color-gold);background-color:var(--breezy-color-gold)}.card .go{background:none}
+.card h2{font:800 clamp(2.4rem,6.5vw,4.6rem)/.92 var(--breezy-font-display);text-transform:uppercase;margin:1rem 0 .25rem}
 .card p{color:var(--breezy-color-silver-light)}
 .coupon{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.5rem;padding:1rem 1.25rem;border:1.5px dashed var(--breezy-color-silver)}
 .coupon b{font:800 1.8rem var(--breezy-font-display);letter-spacing:.04em}
@@ -112,7 +112,7 @@ h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-tra
 .pj{display:grid;gap:1.5rem 3rem;align-items:center;grid-template-columns:1fr;padding:2rem 0;border-top:1px solid var(--breezy-color-silver-light)}
 @media(min-width:860px){.pj{grid-template-columns:1.3fr 1fr}.pj:nth-of-type(even) .pn{order:-1}}
 .pn{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--breezy-color-ice),var(--breezy-color-silver-light));overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%)}
-.pn::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(11,15,23,.08) 22px 23px)}
+.pn::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(5,34,51,.08) 22px 23px)}
 .pn span{position:absolute;left:1rem;bottom:1rem;background:#fff;padding:.35rem .8rem;font-size:.85rem;font-weight:500}
 .pj h3{font:800 clamp(1.8rem,4vw,2.8rem)/1 var(--breezy-font-display);text-transform:uppercase;margin:.6rem 0 .5rem}
 .st{font-size:.9rem;font-weight:700;color:var(--breezy-color-accent-aqua)}
@@ -124,15 +124,14 @@ h1{font:800 clamp(3.2rem,12.5vw,10.5rem)/.88 var(--breezy-font-display);text-tra
 .hist{display:grid;gap:3rem;align-items:center;grid-template-columns:1fr}
 @media(min-width:860px){.hist{grid-template-columns:1.2fr .8fr}}
 .hist .th{max-width:18rem;aspect-ratio:1/1;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 85%,85% 100%,0 100%);margin-top:1.75rem}
-.auth{display:grid;gap:2.5rem;margin-top:clamp(3rem,6vw,4.5rem);align-items:center;grid-template-columns:1fr}
-@media(min-width:860px){.auth{grid-template-columns:.9fr 1.1fr}}
-.auth figure{margin:0}
-.auth figure img{width:100%;clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 92%)}
-.auth figcaption{font-size:.9rem;color:var(--breezy-color-text-muted);margin-top:.6rem}
-.cr div{padding:1rem 0;border-top:1px solid var(--breezy-color-silver-light)}
-.cr b{display:block}
-.cr span{color:var(--breezy-color-text-muted)}
-
+.bag{display:grid;gap:2.5rem 4rem;margin-top:clamp(3rem,6vw,4.5rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--breezy-color-silver);grid-template-columns:1fr}
+@media(min-width:860px){.bag{grid-template-columns:1.1fr .9fr}.bag .go-w{grid-column:1/-1}}
+.bag .t{font-size:clamp(1.7rem,4vw,2.9rem);margin-top:1rem}
+.pil{list-style:none;margin:0;padding:0}
+.pil li{padding:1rem 0;border-top:1px solid var(--breezy-color-silver-light)}
+.pil li:first-child{border-top:0;padding-top:0}
+.pil b{display:block;font:800 1.15rem var(--breezy-font-display);margin-bottom:.2rem}
+.pil span{color:var(--breezy-color-text-muted)}
 /* contato */
 .fim .wrap{display:grid;gap:1.5rem 2rem;align-items:center;grid-template-columns:auto 1fr}
 .av{width:5rem;height:5rem;border-radius:50%;object-fit:cover;border:2px solid var(--breezy-color-silver-light)}
@@ -144,7 +143,7 @@ footer{background:var(--breezy-color-white);border-top:1px solid var(--breezy-co
 .foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 
 /* gaveta */
-.ov{position:fixed;inset:0;background:rgba(11,15,23,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:90}
+.ov{position:fixed;inset:0;background:rgba(5,34,51,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:90}
 .ov.on{opacity:1;visibility:visible}
 .dr{position:fixed;top:0;right:0;bottom:0;width:min(30rem,100%);background:#fff;z-index:100;transform:translateX(100%);visibility:hidden;transition:transform .5s var(--breezy-ease-wind),visibility .5s;border-left:1px solid var(--breezy-color-silver-light)}
 .dr.on{transform:none;visibility:visible}
@@ -182,6 +181,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
       <li><a href="#linhas">Linhas</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#7-years">7 Years</a></li>
+      <li><a href="historia.html">História</a></li>
     </ul>
     <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
   </div>
@@ -268,14 +268,18 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
       </div>
       <img class="th" src="selo-breezy.jpeg" alt="Theo, parceiro de estúdio da BREEZY" loading="lazy">
     </div>
-    <div class="auth" id="autoridade">
-      <figure><img src="premio-porto.jpeg" alt="Jonas Caldas recebendo o troféu da Maratona da Inovação" loading="lazy"><figcaption>Maratona de Inovação Porto Seguro: 1º lugar.</figcaption></figure>
-      <div class="cr">
-        <div><b>Jonas Caldas · fundador</b><span>Quase uma década em operações digitais e interfaces de BOT.</span></div>
-        <div><b>PUC-SP</b><span>Publicidade e Ciências do Futuro.</span></div>
-        <div><b>MBA USP/Esalq</b><span>Marketing Orientado a Dados e IA.</span></div>
-        <div><b>1º lugar · Maratona Porto Seguro</b><span>Inovação reconhecida na prática.</span></div>
+    <div class="bag" id="autoridade">
+      <div>
+        <span class="tag">Autoridade &amp; bagagem institucional</span>
+        <h2 class="t">Rigor de grandes operações aplicado ao seu negócio.</h2>
+        <p class="sub">Antes de estruturar marcas de kitesurf, turismo e saúde, a inteligência estratégica da BREEZY foi forjada em operações digitais de grande escala — passando por telecom digital (Porto Conecta), grandes ecossistemas de saúde (Porto Saúde, SulAmérica / Rede D'Or e MDR), setor financeiro (Bradesco) e ensino prático de tecnologia, design e IA.</p>
       </div>
+      <ul class="pil">
+        <li><b>Dados &amp; CRM</b><span>Funil, base de clientes e métricas para decidir com números.</span></li>
+        <li><b>Automação &amp; IA Aplicada</b><span>Triagem no WhatsApp e rotinas automáticas a serviço do atendimento.</span></li>
+        <li><b>Posicionamento &amp; Conversão</b><span>Mensagem clara e páginas feitas para virar reserva ou agenda.</span></li>
+      </ul>
+      <p class="go-w"><a class="go" href="historia.html">Conhecer a história completa e a rota da BREEZY →</a></p>
     </div>
   </div>
 </section>
@@ -293,6 +297,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
   <div class="wrap foot">
     <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy" style="height:28px;width:auto;display:block"></a>    <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
     <nav aria-label="Rodapé">
+      <a href="historia.html">História</a>
       <a href="https://instagram.com/breezycrew" target="_blank" rel="noopener">@breezycrew</a>
       <a href="#" data-prog>Programa Do Freezy ao Breezy</a>
     </nav>
