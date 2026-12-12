@@ -103,9 +103,33 @@ h1{font:800 clamp(2.4rem,8.8vw,7.2rem)/.92 var(--breezy-font-display);text-trans
 .coupon .bz-btn-secondary:hover{background:#fff;color:var(--breezy-color-carbon)}
 .card .go{display:inline-block;margin-top:1.5rem;color:#fff}
 .vis{position:relative;aspect-ratio:1/1;max-width:34rem;width:100%;justify-self:end}
-.vis::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,var(--breezy-color-silver-light),var(--breezy-color-silver));clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.vis::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,90,54,.16),rgba(118,215,196,.5));clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
 .vis::after{content:"";position:absolute;left:5%;top:0;bottom:0;width:7%;background:var(--breezy-color-carbon);clip-path:polygon(60% 0,100% 0,40% 100%,0 100%)}
-.vis img{position:absolute;inset:1.5rem 0 1.5rem 12%;width:88%;height:calc(100% - 3rem);object-fit:cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.camp{position:relative}
+.camp .wrap{position:relative;z-index:1}
+/* brisa */
+.breeze{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.breeze svg{position:absolute;left:-10%;top:0;width:120%;height:100%;animation:sway 16s ease-in-out infinite alternate}
+.breeze path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:260 90;animation:flow 26s linear infinite}
+.breeze path:nth-child(2){animation-duration:34s;animation-direction:reverse}
+.breeze path:nth-child(3){animation-duration:42s}
+@keyframes sway{to{transform:translate3d(4%,-2.5%,0)}}
+@keyframes flow{to{stroke-dashoffset:-700}}
+.pt{position:absolute;left:-1rem;top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);opacity:0;animation:drift var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}10%,90%{opacity:.45}50%{transform:translate(55vw,var(--dy))}100%{transform:translate(110vw,calc(var(--dy) * -1));opacity:0}}
+@media(prefers-reduced-motion:reduce){.pt{display:none}}
+/* selo 7 years */
+.seal{position:absolute;right:-.25rem;top:-1.25rem;z-index:3;width:clamp(5.5rem,13vw,7.5rem);aspect-ratio:1;filter:drop-shadow(0 6px 14px rgba(5,34,51,.14))}
+.seal svg{width:100%;height:100%;display:block}
+.seal .rg{transform-origin:60px 60px;animation:spin 20s linear infinite}
+/* foto do Theo */
+.fl{position:absolute;inset:1.5rem 0 1.5rem 12%;isolation:isolate;animation:bob 7s ease-in-out infinite}
+.fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);transition:transform .9s var(--breezy-ease-wind)}
+.fl::before{content:"";position:absolute;inset:0;z-index:-1;border:2px solid var(--breezy-color-action);opacity:.7;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);transform:translate(.9rem,.9rem)}
+.fl::after{content:"";position:absolute;inset:-14% -10% auto auto;width:70%;aspect-ratio:1;z-index:-2;border-radius:50%;background:radial-gradient(circle,rgba(255,90,54,.26),transparent 65%)}
+.vis:hover .fl img{transform:scale(1.04)}
+@keyframes bob{50%{transform:translateY(-.55rem)}}
+.coupon .bz-btn-secondary.done{background:#fff;color:var(--breezy-color-brand-cobalt);border-color:#fff}
 
 /* vitrine */
 .lab{margin-bottom:2.5rem}
@@ -235,15 +259,22 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 </section>
 
 <section class="camp" id="campanha">
+  <div class="breeze" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M-50 420C200 340 380 520 620 430S1000 330 1250 400" stroke="#00A896" stroke-opacity=".28"/><path d="M-50 490C240 410 420 590 680 500S1040 410 1250 480" stroke="#76D7C4" stroke-opacity=".5"/><path d="M-50 350C260 270 460 430 700 340S1020 260 1250 320" stroke="#FF5A36" stroke-opacity=".2"/></svg>
+    <i class="pt" style="--y:12%;--s:6px;--c:#76D7C4;--d:24s;--l:-3s;--dy:-30px"></i><i class="pt" style="--y:28%;--s:4px;--c:#FF5A36;--d:30s;--l:-14s;--dy:40px"></i><i class="pt" style="--y:45%;--s:8px;--c:#00A896;--d:27s;--l:-8s;--dy:-50px"></i><i class="pt" style="--y:62%;--s:5px;--c:#FF5A36;--d:34s;--l:-21s;--dy:30px"></i><i class="pt" style="--y:78%;--s:6px;--c:#76D7C4;--d:22s;--l:-12s;--dy:-40px"></i><i class="pt" style="--y:88%;--s:4px;--c:#00A896;--d:29s;--l:-5s;--dy:35px"></i><i class="pt" style="--y:20%;--s:5px;--c:#76D7C4;--d:32s;--l:-18s;--dy:45px"></i><i class="pt" style="--y:55%;--s:4px;--c:#FF5A36;--d:26s;--l:-1s;--dy:-35px"></i><i class="pt" style="--y:70%;--s:7px;--c:#76D7C4;--d:36s;--l:-25s;--dy:25px"></i>
+  </div>
   <div class="wrap">
     <div class="card">
       <span class="tag">7 Years · Condição especial de abertura</span>
       <h2>7 Years</h2>
       <p>Comemore com a gente: use o cupom no seu pedido e ative a condição especial de abertura.</p>
-      <div class="coupon"><b>BREEZY7</b><button type="button" class="bz-btn-secondary" id="copy">Copiar cupom</button></div>
+      <div class="coupon"><b>BREEZY7</b><button type="button" class="bz-btn-secondary" id="copy" aria-live="polite">Copiar cupom</button></div>
       <a class="go" href="#iniciar" data-open="" data-cupom>Aplicar no meu pedido →</a>
     </div>
-    <div class="vis"><img src="selo-breezy.jpeg" alt="Theo, mascote vivo do estúdio BREEZY" loading="lazy"></div>
+    <div class="vis">
+      <div class="fl"><img src="selo-breezy.jpeg" alt="Theo, mascote vivo do estúdio BREEZY" loading="lazy"></div>
+      <div class="seal"><svg viewBox="0 0 120 120" role="img" aria-label="Selo 7 Years BREEZY"><defs><path id="sealc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="31" fill="none" stroke="#00A896" stroke-width="1.2"/><g class="rg"><text font-family="Syne,sans-serif" font-weight="700" font-size="9.5" fill="#052233"><textPath href="#sealc" textLength="284" lengthAdjust="spacing">7 YEARS · BREEZY · 7 YEARS · BREEZY ·</textPath></text></g><text x="60" y="71" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="32" fill="#FF5A36">7</text></svg></div>
+    </div>
   </div>
 </section>
 
@@ -298,7 +329,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
     <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy" style="height:28px;width:auto;display:block"></a>    <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
     <nav aria-label="Rodapé">
       <a href="historia.html">História</a>
-      <a href="https://instagram.com/breezy.crew" target="_blank" rel="noopener">@breezy.crew</a>
+      <a href="https://instagram.com/breezycrew" target="_blank" rel="noopener">@breezycrew</a>
       <a href="#" data-prog>Programa Do Freezy ao Breezy</a>
     </nav>
   </div>
@@ -366,11 +397,22 @@ ov.onclick=closeDrawer;$("#close").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("on"))closeDrawer()});
 $("#apply").onclick=applyCoupon;
 cp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoupon()}});
+function burst(el){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const r=el.getBoundingClientRect(),cols=["#76D7C4","#00A896","#FF5A36"];
+  for(let i=0;i<18;i++){
+    const p=document.createElement("i"),a=-Math.PI*(.08+.84*Math.random()),d=38+Math.random()*58,sz=4+Math.random()*5;
+    p.style.cssText="position:fixed;left:"+(r.left+Math.random()*r.width)+"px;top:"+(r.top+r.height/2)+"px;width:"+sz+"px;height:"+sz+"px;border-radius:"+(i%3?"50%":"1px")+";background:"+cols[i%3]+";pointer-events:none;z-index:200";
+    document.body.appendChild(p);
+    p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*d+"px),calc(-50% + "+Math.sin(a)*d+"px)) scale(.2)",opacity:0}],{duration:650+Math.random()*400,easing:"cubic-bezier(.16,1,.3,1)"}).onfinish=()=>p.remove();
+  }
+}
 $("#copy").onclick=async e=>{
   const b=e.currentTarget;
   try{await navigator.clipboard.writeText("BREEZY7")}
   catch(_){const a=document.createElement("textarea");a.value="BREEZY7";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(__){}a.remove()}
-  b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar cupom",2000);
+  b.textContent="Cupom BREEZY7 copiado! 🎉";b.classList.add("done");burst(b);
+  clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent="Copiar cupom";b.classList.remove("done")},2800);
 };
 f.onsubmit=e=>{
   e.preventDefault();
