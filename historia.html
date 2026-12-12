@@ -34,7 +34,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 @media(max-width:860px){.nav ul{display:none}}
 /* hero */
 .hh{position:relative;overflow:hidden;background:var(--ocean);color:#fff;padding:clamp(4rem,10vw,8rem) 0 clamp(6rem,11vw,9rem)}
-.hh::after{content:"";position:absolute;right:-2rem;top:0;bottom:0;width:min(46vw,34rem);background:repeating-linear-gradient(115deg,rgba(118,215,196,.35) 0 1px,transparent 1px 16px);clip-path:polygon(45% 0,100% 0,55% 100%,0 100%);pointer-events:none}
+.hh{--mx:0;--my:0}
+.scene{position:absolute;top:0;right:0;bottom:0;width:min(62vw,54rem);pointer-events:none;z-index:0}
+.lines{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.lines svg{width:100%;height:100%;display:block}
+.lines g{will-change:transform}
+.d1{transform:translate(calc(var(--mx) * 10px),calc(var(--my) * 6px))}
+.d2{transform:translate(calc(var(--mx) * 18px),calc(var(--my) * 10px))}
+.d3{transform:translate(calc(var(--mx) * 28px),calc(var(--my) * 14px))}
+.lines path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:240 80;animation:fl 30s linear infinite,wv 12s ease-in-out infinite}
+.lines path:nth-child(2n){animation-duration:38s,15s;animation-direction:reverse,normal}
+.lines path:nth-child(3n){animation-duration:46s,10s}
+.lines .co{stroke-width:1;stroke-dasharray:120 200;animation-duration:24s,13s}
+@keyframes fl{to{stroke-dashoffset:-640}}
+@keyframes wv{50%{transform:translateY(14px)}}
+.emb{position:absolute;right:clamp(1rem,8vw,7rem);top:clamp(2rem,20%,8rem);width:clamp(7rem,16vw,11rem);aspect-ratio:1;transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -9px))}
+.emb-in{width:100%;height:100%;animation:bob 8s ease-in-out infinite}
+.emb svg{width:100%;height:100%;display:block}
+.emb .rg{transform-origin:60px 60px;animation:rot 24s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-.7rem)}}
+.sp{position:absolute;left:var(--x);bottom:var(--b);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);opacity:0;will-change:transform,opacity;animation:rise var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}60%{opacity:.6}100%{transform:translate(var(--dx),-480px);opacity:0}}
+@media(max-width:700px){.scene{width:100%;opacity:.5}.emb{top:auto;bottom:1.25rem;right:1rem;width:6.5rem}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.sp{display:none}}
 .hh .wrap{position:relative;z-index:1}
 .hh .tag{color:var(--mint)}.hh .tag::before{background:var(--gold)}
 .hh h1{font:800 clamp(2.4rem,8.5vw,6.6rem)/.95 var(--display);text-transform:uppercase;letter-spacing:-.02em;margin:1.2rem 0 0;max-width:11ch}
@@ -99,6 +122,11 @@ footer{border-top:1px solid var(--line);padding:2.25rem 0 calc(2.25rem + env(saf
 
 <main>
 <section class="hh">
+  <div class="scene" aria-hidden="true">
+    <div class="lines"><svg viewBox="0 0 800 600" preserveAspectRatio="none"><g class="d1"><path d="M-40 430C140 360 260 500 420 420S680 300 840 360" stroke="#76D7C4" stroke-opacity="0.55"/></g><g class="d2"><path d="M-40 380C120 300 280 440 440 360S700 240 840 300" stroke="#00A896" stroke-opacity="0.7"/><path class="co" d="M-40 280C180 200 320 330 480 260S720 150 840 200" stroke="#FF5A36" stroke-opacity="0.75"/></g><g class="d3"><path d="M-40 330C160 250 300 390 460 310S720 190 840 250" stroke="#76D7C4" stroke-opacity="0.4"/><path d="M-40 480C180 420 300 560 480 480S700 380 840 430" stroke="#00A896" stroke-opacity="0.5"/></g></svg></div>
+    <i class="sp" style="--x:8%;--b:6%;--c:#76D7C4;--s:5px;--d:20s;--l:-2s;--dx:60px"></i><i class="sp" style="--x:22%;--b:2%;--c:#FF5A36;--s:4px;--d:26s;--l:-11s;--dx:-50px"></i><i class="sp" style="--x:36%;--b:10%;--c:#76D7C4;--s:6px;--d:23s;--l:-6s;--dx:80px"></i><i class="sp" style="--x:48%;--b:4%;--c:#76D7C4;--s:4px;--d:29s;--l:-17s;--dx:-70px"></i><i class="sp" style="--x:60%;--b:0%;--c:#FF5A36;--s:5px;--d:24s;--l:-9s;--dx:55px"></i><i class="sp" style="--x:72%;--b:8%;--c:#76D7C4;--s:4px;--d:27s;--l:-20s;--dx:-60px"></i><i class="sp" style="--x:84%;--b:3%;--c:#76D7C4;--s:6px;--d:21s;--l:-4s;--dx:70px"></i><i class="sp" style="--x:92%;--b:12%;--c:#FF5A36;--s:4px;--d:31s;--l:-14s;--dx:-45px"></i><i class="sp" style="--x:30%;--b:20%;--c:#76D7C4;--s:3px;--d:25s;--l:-22s;--dx:50px"></i><i class="sp" style="--x:66%;--b:16%;--c:#76D7C4;--s:3px;--d:28s;--l:-1s;--dx:-55px"></i>
+    <div class="emb"><div class="emb-in"><svg viewBox="0 0 120 120" role="img" aria-label="Selo BREEZY 7 Years, marcas em movimento"><defs><path id="embc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#052233" fill-opacity=".55" stroke="#76D7C4" stroke-opacity=".5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1"/><g class="rg"><text font-family="Syne,sans-serif" font-weight="700" font-size="8.5" fill="#76D7C4"><textPath href="#embc" textLength="284" lengthAdjust="spacing">BREEZY · 7 YEARS · MARCAS EM MOVIMENTO ·</textPath></text></g><text x="60" y="71" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="32" fill="#FF5A36">7</text></svg></div></div>
+  </div>
   <div class="wrap">
     <span class="tag">7 Years · João Pessoa, PB</span>
     <h1>Do Freezy ao Breezy</h1>
@@ -194,5 +222,15 @@ footer{border-top:1px solid var(--line);padding:2.25rem 0 calc(2.25rem + env(saf
     </nav>
   </div>
 </footer>
+<script>
+(()=>{const h=document.querySelector(".hh");if(!h||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+let tx=0,ty=0,x=0,y=0,on=false;
+function tick(){x+=(tx-x)*.07;y+=(ty-y)*.07;h.style.setProperty("--mx",x.toFixed(3));h.style.setProperty("--my",y.toFixed(3));
+if(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)requestAnimationFrame(tick);else on=false}
+function go(){if(!on){on=true;requestAnimationFrame(tick)}}
+h.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=h.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;go()});
+h.addEventListener("pointerleave",()=>{tx=ty=0;go()});
+})();
+</script>
 </body>
 </html>
