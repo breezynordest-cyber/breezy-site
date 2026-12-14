@@ -232,6 +232,33 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 @keyframes menu-in{from{transform:translateX(-100%)}}
 .menu .x{display:block;margin:.75rem 0 .75rem auto;color:#052233}
 .menu a{display:flex;align-items:center;min-height:3.75rem;border-bottom:1px solid #E5E7EB;font-weight:600;font-size:1.2rem;text-decoration:none}
+/* carrossel */
+.hero{padding:0;background:#F8F7F4}
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;display:flex;align-items:center;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(3rem,7vw,6rem) 0 2rem}
+.hero h2{font:800 clamp(2rem,5vw,3.8rem)/1 var(--breezy-font-display);text-transform:uppercase;letter-spacing:-.02em;margin:1rem 0 0;overflow-wrap:break-word}
+.duo{display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:861px){.duo{grid-template-columns:1.15fr .85fr;gap:4rem}}
+.offer{background:#fff;border:1px solid #E5E7EB;border-top:4px solid #FF5A36;border-radius:.5rem;padding:1.5rem}
+.offer h3{font:800 2.25rem/1 var(--breezy-font-display);text-transform:uppercase;margin:0 0 .75rem}
+.cup{margin:1rem 0}.cup b{display:inline-block;margin-left:.4rem;padding:.15rem .7rem;border:1.5px dashed #00A896;letter-spacing:.08em}
+.buy{width:100%;min-height:3rem;padding:.7rem 1rem;border:0;border-radius:.2rem;background:#0033CC;color:#fff;font:700 1rem var(--breezy-font-body);cursor:pointer}
+.buy.in{background:#052233}
+.cases{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.cases a{display:block;background:#fff;border:1px solid #E5E7EB;border-left:4px solid #00A896;border-radius:.5rem;padding:1rem 1.25rem;text-decoration:none;font-size:.9rem}
+.cases span,.cases b{display:block}.cases b{font-size:1.2rem}
+.ctl{position:relative;display:flex;justify-content:center;align-items:center;padding-bottom:calc(var(--cut) + .75rem)}
+.ctl button{width:2.75rem;height:2.75rem;padding:0;border:0;background:none;cursor:pointer;color:#052233}
+.dot::before{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;border:1.5px solid #0033CC}
+.dot[aria-current=true]::before{background:#0033CC}
+.pause{font-size:.7rem}
+/* sobre */
+.about{background:#fff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(5rem,9vw,7.5rem)}
+.about h2{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--breezy-font-display);margin:0;padding-bottom:1rem;border-bottom:1px solid #0033CC}
+.about .lead{font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.35;font-weight:500;max-width:34ch;margin:2rem 0 1.25rem}
+.about .txt{max-width:62ch;margin-bottom:1.5rem}
+.about .go{white-space:normal}
 </style>
 </head>
 <body>
@@ -272,7 +299,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 
 
 <main id="topo">
-<section class="hero">
+<section class="hero" id="hero" aria-roledescription="carrossel" aria-label="Destaques BREEZY">
   <div class="spinwrap" aria-hidden="true">
     <svg viewBox="-400 -400 800 800"><g class="spin">
       <defs><path id="bl" d="M0 0L380-70 392-18Z"/></defs>
@@ -283,11 +310,57 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
       <path d="M0-340A340 340 0 0 1 240-240" fill="none" stroke="#00A896" stroke-width="2.5"/>
     </g></svg>
   </div>
+  <div class="track" id="track" aria-live="off">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+      <div class="wrap">
+        <span class="tag">BREEZY · 7 Years</span>
+        <h1>Marcas em movimento.</h1>
+        <p class="sub">Posicionamento, landing pages no seu domínio próprio e dados para kite, turismo de natureza e saúde.</p>
+        <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+      <div class="wrap duo">
+        <div>
+          <span class="tag">CONDIÇÃO ESPECIAL · 7 YEARS</span>
+          <h2>Presença digital em 7 dias.</h2>
+        </div>
+        <div class="offer">
+          <h3>Start</h3>
+          <p>Landing page mobile-first no seu domínio, bio estratégica e WhatsApp pronto para atender.</p>
+          <p class="cup">Cupom <b>BREEZY7</b></p>
+          <button type="button" class="buy" id="buy-start" data-add="start" data-nome="Start" data-label="Adicionar Start ao carrinho">Adicionar Start ao carrinho</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+      <div class="wrap duo">
+        <div>
+          <span class="tag">PORTFÓLIO VIVO</span>
+          <h2>De clínicas a marcas de praia.</h2>
+          <a class="bz-btn-primary" href="#projetos">Ver projetos no ar</a>
+        </div>
+        <ul class="cases">
+          <li><a href="https://draanapaularegenera.com.br" target="_blank" rel="noopener"><span>Saúde &amp; Wellness</span><b>Dra. Ana Paula</b>Fisioterapia Regenerativa · São Paulo, SP</a></li>
+          <li><a href="https://deupraiacroche.com.br" target="_blank" rel="noopener"><span>Turismo / Moda Praia</span><b>Deu Praia</b>Moda Praia Artesanal · Alter do Chão, PA</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button type="button" class="dot" aria-label="Ir para o slide 1" aria-current="true"></button>
+    <button type="button" class="dot" aria-label="Ir para o slide 2"></button>
+    <button type="button" class="dot" aria-label="Ir para o slide 3"></button>
+    <button type="button" class="pause" id="pause" aria-label="Pausar carrossel">❚❚</button>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="sobre-t">
   <div class="wrap">
-    <span class="tag">BREEZY · 7 Years</span>
-    <h1>Marcas em movimento.</h1>
-    <p class="sub">Posicionamento, landing pages no seu domínio próprio e dados para kite, turismo de natureza e saúde.</p>
-    <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
+    <h2 id="sobre-t">Sobre a BREEZY</h2>
+    <p class="lead">Onde o rigor dos dados encontra a fluidez do vento. Para que você possa focar no seu negócio.</p>
+    <p class="txt">Nossa bagagem vem de grandes operações digitais em telecom, saúde e setor financeiro. Hoje ela encontra a vivência real nos territórios de kite, turismo e saúde do Brasil, para transformar estratégia em reservas, agenda e relacionamento.</p>
+    <a class="go" href="/historia">Conhecer nossa trajetória completa →</a>
   </div>
 </section>
 
@@ -541,7 +614,7 @@ const DESCONTOS={BREEZY7:0};                      // 0.07 = 7% de desconto
     document.querySelectorAll("[data-add]").forEach(b=>{
       const has=cart.itens.includes(b.dataset.add);
       b.classList.toggle("in",has);
-      b.textContent=has?"No carrinho ✓":"Adicionar ao carrinho";
+      b.textContent=has?"No carrinho ✓":b.dataset.label||"Adicionar ao carrinho";
       b.setAttribute("aria-label",has?b.dataset.nome+" no carrinho. Abrir carrinho":"Adicionar "+b.dataset.nome+" ao carrinho");
     });
   }
@@ -608,6 +681,42 @@ document.addEventListener("click",e=>{if(e.target.closest("a[href^='#'],a[href^=
   menu.addEventListener("click",e=>{if(e.target===menu||e.target.closest("a"))close()});
   menu.addEventListener("cancel",e=>{e.preventDefault();close()});
   matchMedia("(min-width:861px)").addEventListener("change",close);
+})();
+</script>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id),hero=$("hero"),track=$("track"),pause=$("pause");
+  const slides=[...track.children],dots=[...hero.querySelectorAll(".dot")];
+  let cur=0,timer,held=false,paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const go=i=>track.scrollTo({left:i*track.clientWidth});
+  track.style.scrollBehavior="smooth";
+  function mark(i){
+    cur=i;
+    slides.forEach((s,n)=>s.inert=n!==i);
+    dots.forEach((d,n)=>d.setAttribute("aria-current",n===i));
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||held)return;
+    timer=setTimeout(()=>{
+      const busy=document.hidden||$("menu").open||document.querySelector(".dr.on")||hero.getBoundingClientRect().bottom<150;
+      if(!busy)go((cur+1)%slides.length);
+      schedule();
+    },5000);
+  }
+  function label(){pause.textContent=paused?"▶":"❚❚";pause.setAttribute("aria-label",paused?"Reproduzir carrossel":"Pausar carrossel")}
+  const hold=v=>{held=v;schedule()};
+  track.addEventListener("scroll",()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){mark(i);schedule()}},{passive:true});
+  dots.forEach((d,i)=>d.onclick=()=>{go(i);schedule()});
+  pause.onclick=()=>{paused=!paused;label();schedule()};
+  track.addEventListener("touchstart",()=>hold(true),{passive:true});
+  ["touchend","touchcancel"].forEach(t=>track.addEventListener(t,()=>hold(false),{passive:true}));
+  if(matchMedia("(hover:hover)").matches){track.onmouseenter=()=>hold(true);track.onmouseleave=()=>hold(false)}
+  track.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))hold(true)});
+  track.addEventListener("focusout",()=>hold(false));
+  addEventListener("resize",()=>track.scrollTo({left:cur*track.clientWidth,behavior:"instant"}));
+  $("buy-start").addEventListener("click",()=>{$("coupon").value="BREEZY7";applyCoupon()});
+  mark(0);label();schedule();
 })();
 </script>
 </body>
