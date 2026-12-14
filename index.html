@@ -55,17 +55,22 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--breezy-color-silver-light);padding-top:env(safe-area-inset-top,0px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}
 .brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:2.25rem;width:auto;display:block}
+.brand img{height:36px;width:auto;display:block}
+.foot .brand img{height:28px}
+.wa-bar{display:none}
 .nav ul{display:flex;gap:2.25rem;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;font-weight:600;color:var(--breezy-color-carbon)}
 .nav ul a:hover{text-decoration:underline;text-decoration-color:var(--breezy-color-carbon);text-decoration-thickness:2px;text-underline-offset:6px}
 .nav .bz-btn-primary{min-height:2.75rem;padding:.5rem 1.5rem .5rem 1.25rem;font-size:.95rem}
 .cart-mob{display:none}
 @media(max-width:860px){
-  .nav{flex-wrap:wrap;justify-content:center;position:relative;padding:.65rem 0;gap:.5rem}
-  .nav .bz-btn-primary{display:none}
-  .cart-mob{display:flex;align-items:center;justify-content:center;position:absolute;right:0;top:.75rem;color:var(--breezy-color-carbon);padding:.35rem}
-  .nav ul{width:100%;justify-content:center;gap:1.1rem;font-size:.85rem;padding-top:.45rem;border-top:1px solid var(--breezy-color-silver-light)}
+  html{scroll-padding-top:calc(6.5rem + env(safe-area-inset-top,0px))}
+  .nav{justify-content:center;position:relative;min-height:3.5rem}
+  .nav ul,.nav .bz-btn-primary{display:none}
+  header .brand img{height:26px}
+  .wa-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:2.5rem;padding:.4rem 1rem;border-top:1px solid #E5E7EB;background:var(--breezy-color-ice);color:#052233;font:500 13px/1.3 var(--breezy-font-body);text-decoration:none}
+  .wa-bar svg{flex:none}
+  .wa-bar:focus-visible{outline-offset:-3px}
 }
 
 /* hero */
@@ -205,7 +210,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 .cart-badge{position:absolute;top:-8px;right:-9px;width:16px;height:16px;border-radius:50%;background:#0033CC;color:#fff;font:700 10px/16px var(--breezy-font-body);text-align:center}
 .cart-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;background:none;border:0;padding:0;cursor:pointer;color:var(--breezy-color-carbon)}
 @media(min-width:861px){.nav{justify-content:flex-start}.nav ul{margin:0 auto}}
-@media(max-width:860px){.nav .cart-btn{position:absolute;right:-.4rem;top:.45rem}}
+@media(max-width:860px){.nav .cart-btn{position:absolute;right:-.6rem;top:50%;transform:translateY(-50%)}}
 .act{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
 .add{min-height:2.75rem;padding:.55rem 1.2rem}
 .add.in{background:var(--breezy-color-carbon);border-color:var(--breezy-color-carbon);color:#fff}
@@ -223,7 +228,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy" style="height:36px;width:auto;display:block"></a>
+    <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy"></a>
     <ul>
       <li><a href="#territorios">Territórios</a></li>
       <li><a href="#linhas">Linhas</a></li>
@@ -236,6 +241,10 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
       <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-badge" id="badge">0</span></span>
     </button>
   </div>
+  <a class="wa-bar" href="https://wa.me/5583996679248?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BREEZY%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <span>Fale conosco no WhatsApp</span>
+  </a>
 </header>
 
 
@@ -354,7 +363,7 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy" style="height:28px;width:auto;display:block"></a>    <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
+    <a class="brand" href="#topo" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy"></a>    <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
     <nav aria-label="Rodapé">
       <a href="/historia">História</a>
       <a href="https://instagram.com/breezycrew" target="_blank" rel="noopener">@breezycrew</a>
