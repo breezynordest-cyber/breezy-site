@@ -200,6 +200,23 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
 .cs.err{color:#8A2A12}
 .df{padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--breezy-color-silver-light)}
 .df .bz-btn-primary{width:100%}
+/* carrinho */
+.cart-btn .ic{position:relative;display:block}
+.cart-badge{position:absolute;top:-8px;right:-9px;width:16px;height:16px;border-radius:50%;background:#0033CC;color:#fff;font:700 10px/16px var(--breezy-font-body);text-align:center}
+.cart-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;background:none;border:0;padding:0;cursor:pointer;color:var(--breezy-color-carbon)}
+@media(min-width:861px){.nav{justify-content:flex-start}.nav ul{margin:0 auto}}
+@media(max-width:860px){.nav .cart-btn{position:absolute;right:-.4rem;top:.45rem}}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.add{min-height:2.75rem;padding:.55rem 1.2rem}
+.add.in{background:var(--breezy-color-carbon);border-color:var(--breezy-color-carbon);color:#fff}
+#cart{display:flex;flex-direction:column}
+.ci{list-style:none;margin:0;padding:0}
+.ci li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--breezy-color-silver-light)}
+.ci b{display:block}.ci span{font-size:.9rem;color:var(--breezy-color-text-muted)}
+.ci button{background:none;border:0;min-height:2.75rem;text-decoration:underline;cursor:pointer;font:500 .9rem var(--breezy-font-body);color:#8A2A12}
+.vazio{padding:2rem 0}
+.tot{display:flex;justify-content:space-between;margin:1rem 0;font-weight:700;font-size:1.15rem}
+#cart .bz-btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -215,9 +232,9 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
       <li><a href="/historia">História</a></li>
     </ul>
     <a class="bz-btn-primary" href="#iniciar" data-open="">Iniciar Projeto</a>
-    <a class="cart-mob" href="#iniciar" data-open="" aria-label="Iniciar projeto">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-    </a>
+    <button type="button" class="cart-btn" id="cart-open" aria-label="Abrir carrinho, 0 itens" aria-haspopup="dialog">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-badge" id="badge">0</span></span>
+    </button>
   </div>
 </header>
 
@@ -255,17 +272,17 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
   <article class="band"><div class="wrap">
     <div><h3>Start</h3><p class="k">Presença &amp; Domínio .com.br</p></div>
     <p class="d">Landing page mobile-first no seu domínio, bio estratégica e WhatsApp pronto para atender.</p>
-    <a class="go" href="#iniciar" data-open="start">Explorar &amp; Contratar →</a>
+    <div class="act"><button type="button" class="bz-btn-secondary add" data-add="start" data-nome="Start">Adicionar ao carrinho</button><a class="go" href="#iniciar" data-open="start">Explorar &amp; Contratar →</a></div>
   </div></article>
   <article class="band ice"><div class="wrap">
     <div><h3>Pattern</h3><p class="k">Crescimento &amp; Território</p></div>
     <p class="d">Google Meu Negócio, diretórios do setor, gestão contínua e tráfego para dominar sua região.</p>
-    <a class="go" href="#iniciar" data-open="pattern">Explorar &amp; Contratar →</a>
+    <div class="act"><button type="button" class="bz-btn-secondary add" data-add="pattern" data-nome="Pattern">Adicionar ao carrinho</button><a class="go" href="#iniciar" data-open="pattern">Explorar &amp; Contratar →</a></div>
   </div></article>
   <article class="band"><div class="wrap">
     <div><h3>Flow</h3><p class="k">Dados &amp; Inteligência</p></div>
     <p class="d">CRM, automações, triagem por IA no WhatsApp e dashboards para decidir com números.</p>
-    <a class="go" href="#iniciar" data-open="flow">Explorar &amp; Contratar →</a>
+    <div class="act"><button type="button" class="bz-btn-secondary add" data-add="flow" data-nome="Flow">Adicionar ao carrinho</button><a class="go" href="#iniciar" data-open="flow">Explorar &amp; Contratar →</a></div>
   </div></article>
 </section>
 
@@ -377,6 +394,24 @@ legend{font-weight:700;font-size:.95rem;margin-bottom:.6rem;padding:0}
   </form>
 </aside>
 
+<div class="ov" id="ov2"></div>
+<aside class="dr" id="cart" role="dialog" aria-modal="true" aria-labelledby="ct" aria-hidden="true">
+  <div class="dh"><h2 id="ct">Seu carrinho</h2><button type="button" class="x" id="cart-close" aria-label="Fechar carrinho">✕</button></div>
+  <div class="db">
+    <div class="vazio" id="vazio"><p>Seu carrinho está vazio. Escolha Start, Pattern ou Flow.</p><p style="margin-top:1rem"><a class="go" href="#linhas" id="ver">Ver as linhas</a></p></div>
+    <ul class="ci" id="itens"></ul>
+    <fieldset><legend>Cupom promocional</legend>
+      <div class="cr2"><input id="c-cupom" placeholder="Digite o cupom" aria-label="Cupom do carrinho" autocapitalize="characters"><button type="button" class="bz-btn-secondary" id="c-apply">Aplicar</button></div>
+      <p class="cs" id="c-cs" role="status"></p>
+    </fieldset>
+  </div>
+  <div class="df">
+    <div id="desc" class="tot" hidden><span>Desconto</span><span></span></div>
+    <div class="tot"><span>Valor total</span><span id="total" aria-live="polite"></span></div>
+    <button type="button" class="bz-btn-primary" id="fechar">Fechar pedido no WhatsApp</button>
+  </div>
+</aside>
+
 <script>
 const WA="5583996679248";
 const LINES={start:"Start (Landing Page + Domínio Próprio + Bio)",pattern:"Pattern (Escala Local)",flow:"Flow (Dados & IA)",audio:"Áudio Diagnóstico de 40s"};
@@ -385,7 +420,7 @@ const $=s=>document.querySelector(s),dr=$("#drawer"),ov=$("#ov"),f=$("#order"),c
 let coupon=null,last=null;
 function applyCoupon(){
   const c=cp.value.trim().toUpperCase();cp.value=c;
-  if(CUPONS[c]){coupon=c;cs.className="cs ok";cs.textContent="Cupom "+c+" ativado. "+CUPONS[c]}
+  if(CUPONS[c]){coupon=c;cs.className="cs ok";cs.textContent="Cupom "+c+" ativado. "+CUPONS[c];if(window.syncCupom)syncCupom(c)}
   else{coupon=null;cs.className="cs err";cs.textContent=c?"Cupom inválido. Confira o código.":"Digite um cupom para aplicar."}
 }
 function openDrawer(line,useCoupon){
@@ -436,6 +471,94 @@ f.onsubmit=e=>{
     "Cupom: "+(coupon?coupon+" (aplicado)":"nenhum")].join("\n");
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
 };
+</script>
+<script>
+/* ===== CARRINHO: preencha os valores em reais, só números. Ex.: start:1500 ===== */
+const PRECOS={start:null,pattern:null,flow:null}; // null = "A confirmar"
+const DESCONTOS={BREEZY7:0};                      // 0.07 = 7% de desconto
+(()=>{
+  const KEY="breezy-cart",ids=Object.keys(PRECOS),el=id=>document.getElementById(id);
+  const box=el("cart"),shade=el("ov2"),badge=el("badge"),opener=el("cart-open");
+  const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const preco=v=>v==null?"A confirmar":brl(v);
+  let cart={itens:[],cupom:null},back=null;
+
+  function load(){
+    try{
+      const d=JSON.parse(localStorage.getItem(KEY))||{};
+      cart={itens:ids.filter(i=>Array.isArray(d.itens)&&d.itens.includes(i)),cupom:CUPONS[d.cupom]?d.cupom:null};
+    }catch(_){}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(_){}render()}
+  function calc(){
+    const sub=cart.itens.every(i=>PRECOS[i]!=null)?cart.itens.reduce((t,i)=>t+PRECOS[i],0):null;
+    const off=sub==null?0:Math.round(sub*(DESCONTOS[cart.cupom]||0)*100)/100;
+    return{off,total:sub==null?null:sub-off};
+  }
+  function render(){
+    const n=cart.itens.length,{off,total}=calc();
+    badge.textContent=n;
+    opener.setAttribute("aria-label","Abrir carrinho, "+n+(n===1?" item":" itens"));
+    el("vazio").hidden=n>0;
+    el("itens").innerHTML=cart.itens.map(i=>`<li><div><b>${LINES[i]}</b><span>${preco(PRECOS[i])}</span></div><button type="button" data-rm="${i}" aria-label="Remover ${LINES[i]}">Remover</button></li>`).join("");
+    el("total").textContent=n?preco(total):brl(0);
+    el("desc").hidden=!off;el("desc").lastElementChild.textContent="− "+brl(off);
+    el("fechar").disabled=!n;
+    el("c-cupom").value=cart.cupom||"";
+    const s=el("c-cs");s.className=cart.cupom?"cs ok":"cs";s.textContent=cart.cupom?"Cupom "+cart.cupom+" aplicado.":"";
+    document.querySelectorAll("[data-add]").forEach(b=>{
+      const has=cart.itens.includes(b.dataset.add);
+      b.classList.toggle("in",has);
+      b.textContent=has?"No carrinho ✓":"Adicionar ao carrinho";
+      b.setAttribute("aria-label",has?b.dataset.nome+" no carrinho. Abrir carrinho":"Adicionar "+b.dataset.nome+" ao carrinho");
+    });
+  }
+  function pulse(){
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    badge.animate([{transform:"scale(1)",boxShadow:"0 0 0 0 rgba(0,51,204,.55)"},{transform:"scale(1.4)",offset:.4},{transform:"scale(1)",boxShadow:"0 0 0 10px rgba(0,51,204,0)"}],{duration:550,easing:"ease-out"});
+  }
+  function toggle(open){
+    box.classList.toggle("on",open);shade.classList.toggle("on",open);
+    box.setAttribute("aria-hidden",String(!open));
+    document.querySelectorAll("header,main,footer").forEach(x=>x.inert=open);
+    document.body.style.overflow=open?"hidden":"";
+    if(open){back=document.activeElement;el("cart-close").focus()}else if(back)back.focus();
+  }
+  function aplicar(){
+    const c=el("c-cupom").value.trim().toUpperCase();
+    if(CUPONS[c]){cart.cupom=c;cp.value=c;applyCoupon()}
+    else{cart.cupom=null;save();const s=el("c-cs");s.className="cs err";s.textContent=c?"Cupom inválido. Confira o código.":"Digite um cupom para aplicar."}
+  }
+  window.syncCupom=c=>{cart.cupom=c;save()};
+
+  document.addEventListener("click",e=>{
+    const add=e.target.closest("[data-add]"),rm=e.target.closest("[data-rm]");
+    if(add){
+      const id=add.dataset.add;
+      if(cart.itens.includes(id))return toggle(true);
+      cart.itens.push(id);save();pulse();
+    }
+    if(rm){cart.itens=cart.itens.filter(i=>i!==rm.dataset.rm);save();pulse();el("cart-close").focus()}
+  });
+  opener.onclick=()=>toggle(true);
+  shade.onclick=el("cart-close").onclick=el("ver").onclick=()=>toggle(false);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("on"))toggle(false)});
+  el("c-apply").onclick=aplicar;
+  el("c-cupom").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();aplicar()}});
+  el("fechar").onclick=()=>{
+    if(!cart.itens.length)return;
+    const{off,total}=calc();
+    const msg=["Olá, BREEZY! Quero fechar este pedido:","",
+      ...cart.itens.map(i=>"• "+LINES[i]+": "+preco(PRECOS[i])),"",
+      ...(off?["Desconto: "+brl(off)]:[]),
+      "Valor total: "+preco(total),
+      "Cupom: "+(cart.cupom?cart.cupom+" (aplicado)":"nenhum")].join("\n");
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  };
+  addEventListener("storage",e=>{if(e.key===KEY){load();render()}});
+  load();render();
+  if(cart.cupom){cp.value=cart.cupom;applyCoupon()}
+})();
 </script>
 <script>
 (()=>{const clean=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
