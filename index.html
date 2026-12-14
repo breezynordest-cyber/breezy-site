@@ -60,7 +60,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 .nav ul a{text-decoration:none;font-weight:600;color:var(--breezy-color-carbon)}
 .nav ul a:hover{text-decoration:underline;text-decoration-color:var(--breezy-color-carbon);text-decoration-thickness:2px;text-underline-offset:6px}
 .nav .bz-btn-primary{min-height:2.75rem;padding:.5rem 1.5rem .5rem 1.25rem;font-size:.95rem}
-@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;justify-content:center;padding:.65rem 0;gap:.5rem}
+  .nav .bz-btn-primary{display:none}
+  .nav ul{width:100%;justify-content:center;gap:1.1rem;font-size:.85rem;padding-top:.45rem;border-top:1px solid var(--breezy-color-silver-light)}
+}
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(4rem,10vw,8.5rem) 0 clamp(6rem,12vw,10rem)}
 .spinwrap{position:absolute;right:-12%;top:50%;width:min(85vw,820px);transform:translateY(-50%);pointer-events:none}
