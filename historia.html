@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--white:#FFF;--ice:#F8F7F4;--ocean:#052233;--cobalt:#110F86;--aqua:#00A896;--mint:#76D7C4;--action:#FF5A36;--gold:#D4AF37;--muted:rgba(5,34,51,.72);--line:#CBD5E1;--silver:#94A3B8;--display:'Syne',sans-serif;--body:'DM Sans',sans-serif;--brand:'Outfit',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--cut:3.5vw}
+:root{color-scheme:light;--white:#FFF;--ice:#F8F7F4;--bz-blue:#0033CC;--ocean:#14171C;--cobalt:var(--bz-blue);--aqua:var(--bz-blue);--mint:#9DB2F5;--action:#FF5A36;--gold:#FFFFFF;--muted:rgba(20,23,28,.72);--line:#CBD5E1;--silver:#94A3B8;--display:'Syne',sans-serif;--body:'DM Sans',sans-serif;--brand:'Outfit',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--cut:3.5vw}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--white)}
 body{margin:0;background:var(--white);color:var(--ocean);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -31,7 +31,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 .nav ul a{text-decoration:none;font-weight:700}
 .nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:6px}
 .nav .btn{min-height:2.75rem;padding:.5rem 1.5rem .5rem 1.25rem;font-size:.95rem}
-@media(max-width:860px){.nav ul{display:none}}
+.menu-btn,.wa-head{display:none}
+.menu{position:fixed;inset:0 auto 0 0;width:min(20rem,85%);height:100%;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) 1.5rem env(safe-area-inset-bottom,0px);border:0;background:var(--ice);color:var(--ocean);overflow-y:auto}
+.menu[open]{animation:menu-in .4s var(--ease)}.menu::backdrop{background:rgba(20,23,28,.55)}
+@keyframes menu-in{from{transform:translateX(-100%)}}
+.menu .x{display:block;margin:.75rem 0 .75rem auto;width:2.75rem;height:2.75rem;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ocean)}
+.menu a{display:flex;align-items:center;min-height:3.75rem;border-bottom:1px solid #E5E7EB;font-weight:600;font-size:1.2rem;text-decoration:none}
+@media(max-width:860px){
+  .nav{display:grid;grid-template-columns:2.75rem 1fr auto;gap:.25rem;min-height:3.5rem}
+  .menu-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-left:-.6rem;padding:0;background:none;border:0;cursor:pointer;color:var(--bz-blue)}
+  .nav .brand{justify-self:center}
+  .nav ul,.nav .btn{display:none}
+  .nav .wa-head{display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem;padding:.4rem .9rem;font-size:.9rem}
+  header .brand img{height:26px!important}
+}
 /* hero */
 .hh{position:relative;overflow:hidden;background:var(--ocean);color:#fff;padding:clamp(4rem,10vw,8rem) 0 clamp(6rem,11vw,9rem)}
 .hh{--mx:0;--my:0}
@@ -56,7 +69,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 @keyframes bob{50%{transform:translateY(-.7rem)}}
 .sp{position:absolute;left:var(--x);bottom:var(--b);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);opacity:0;will-change:transform,opacity;animation:rise var(--d) linear infinite;animation-delay:var(--l)}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}60%{opacity:.6}100%{transform:translate(var(--dx),-480px);opacity:0}}
-@media(max-width:700px){.scene{width:100%;opacity:.5}.emb{top:auto;bottom:1.25rem;right:1rem;width:6.5rem}}
+@media(max-width:700px){.scene{width:100%;opacity:.5}.emb{top:1rem;right:1rem;width:4.75rem}}
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.sp{display:none}}
 .hh .wrap{position:relative;z-index:1}
 .hh .tag{color:var(--mint)}.hh .tag::before{background:var(--gold)}
@@ -73,7 +86,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 .ch figure{margin:2rem 0 0;max-width:30rem}
 .ch figure img{width:100%;clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 92%)}
 .ch figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem}
-.ch .in{display:inline;font-weight:700;border-bottom:2px solid var(--gold)}
+.ch .in{display:inline;font-weight:700;border-bottom:2px solid var(--aqua)}.fund .in{border-color:#fff}
 /* rota */
 .rota{background:var(--ocean);color:#fff}
 .rota .tag{color:var(--mint)}.rota .tag::before{background:var(--gold)}
@@ -81,7 +94,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit
 .mapg{display:grid;gap:2.25rem 2rem;margin-top:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
 .mapg article{border-top:2px solid var(--mint);padding-top:1rem}
 .mapg h3{font:800 1.15rem/1.15 var(--display);margin:0;text-transform:uppercase}
-.mapg em{display:block;font-style:normal;color:var(--gold);font-weight:700;font-size:.9rem;margin-top:.3rem}
+.mapg em{display:block;font-style:normal;color:var(--mint);font-weight:700;font-size:.9rem;margin-top:.3rem}
 .mapg ul{list-style:none;margin:1rem 0 0;padding:0}
 .mapg li{padding:.55rem 0;border-top:1px solid rgba(203,213,225,.25);color:var(--line);font-size:.98rem}
 .mapg li:first-child{border-top:0}
@@ -108,24 +121,27 @@ footer{border-top:1px solid var(--line);padding:2.25rem 0 calc(2.25rem + env(saf
 <body>
 <header>
   <div class="wrap nav">
+    <button type="button" class="menu-btn" id="menu-open" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <a class="brand" href="/" aria-label="Breezy, início"><img src="breezy-logo-horizontal-dark.svg" alt="Breezy" style="height:36px;width:auto;display:block"></a>
     <ul>
       <li><a href="/#territorios">Territórios</a></li>
       <li><a href="/#linhas">Linhas</a></li>
       <li><a href="/#projetos">Projetos</a></li>
-      <li><a href="/#7-years">7 Years</a></li>
+      <li><a href="/#7-anos">7 Years</a></li>
       <li><a href="/historia" aria-current="page">História</a></li>
     </ul>
     <a class="btn" href="https://wa.me/5583996679248?text=Ol%C3%A1%2C%20BREEZY!%20Li%20a%20hist%C3%B3ria%20de%20voc%C3%AAs%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Iniciar Projeto</a>
+    <a class="btn2 wa-head" href="https://wa.me/5583996679248?text=Ol%C3%A1%2C%20BREEZY!%20Li%20a%20hist%C3%B3ria%20de%20voc%C3%AAs%20e%20quero%20conversar%20sobre%20um%20projeto." aria-label="Falar no WhatsApp"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
   </div>
 </header>
+<dialog class="menu" id="menu" aria-label="Menu"><button type="button" class="x" id="menu-close" aria-label="Fechar menu">×</button><nav aria-label="Menu principal"><a href="/#territorios">Territórios</a><a href="/#linhas">Linhas</a><a href="/#projetos">Projetos</a><a href="/#7-anos">7 Years</a><a href="/historia" aria-current="page">História</a></nav></dialog>
 
 <main>
 <section class="hh">
   <div class="scene" aria-hidden="true">
-    <div class="lines"><svg viewBox="0 0 800 600" preserveAspectRatio="none"><g class="d1"><path d="M-40 430C140 360 260 500 420 420S680 300 840 360" stroke="#76D7C4" stroke-opacity="0.55"/></g><g class="d2"><path d="M-40 380C120 300 280 440 440 360S700 240 840 300" stroke="#00A896" stroke-opacity="0.7"/><path class="co" d="M-40 280C180 200 320 330 480 260S720 150 840 200" stroke="#FF5A36" stroke-opacity="0.75"/></g><g class="d3"><path d="M-40 330C160 250 300 390 460 310S720 190 840 250" stroke="#76D7C4" stroke-opacity="0.4"/><path d="M-40 480C180 420 300 560 480 480S700 380 840 430" stroke="#00A896" stroke-opacity="0.5"/></g></svg></div>
-    <i class="sp" style="--x:8%;--b:6%;--c:#76D7C4;--s:5px;--d:20s;--l:-2s;--dx:60px"></i><i class="sp" style="--x:22%;--b:2%;--c:#FF5A36;--s:4px;--d:26s;--l:-11s;--dx:-50px"></i><i class="sp" style="--x:36%;--b:10%;--c:#76D7C4;--s:6px;--d:23s;--l:-6s;--dx:80px"></i><i class="sp" style="--x:48%;--b:4%;--c:#76D7C4;--s:4px;--d:29s;--l:-17s;--dx:-70px"></i><i class="sp" style="--x:60%;--b:0%;--c:#FF5A36;--s:5px;--d:24s;--l:-9s;--dx:55px"></i><i class="sp" style="--x:72%;--b:8%;--c:#76D7C4;--s:4px;--d:27s;--l:-20s;--dx:-60px"></i><i class="sp" style="--x:84%;--b:3%;--c:#76D7C4;--s:6px;--d:21s;--l:-4s;--dx:70px"></i><i class="sp" style="--x:92%;--b:12%;--c:#FF5A36;--s:4px;--d:31s;--l:-14s;--dx:-45px"></i><i class="sp" style="--x:30%;--b:20%;--c:#76D7C4;--s:3px;--d:25s;--l:-22s;--dx:50px"></i><i class="sp" style="--x:66%;--b:16%;--c:#76D7C4;--s:3px;--d:28s;--l:-1s;--dx:-55px"></i>
-    <div class="emb"><div class="emb-in"><svg viewBox="0 0 120 120" role="img" aria-label="Selo BREEZY 7 Years, marcas em movimento"><defs><path id="embc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#052233" fill-opacity=".55" stroke="#76D7C4" stroke-opacity=".5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1"/><g class="rg"><text font-family="Syne,sans-serif" font-weight="700" font-size="8.5" fill="#76D7C4"><textPath href="#embc" textLength="284" lengthAdjust="spacing">BREEZY · 7 YEARS · MARCAS EM MOVIMENTO ·</textPath></text></g><text x="60" y="71" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="32" fill="#FF5A36">7</text></svg></div></div>
+    <div class="lines"><svg viewBox="0 0 800 600" preserveAspectRatio="none"><g class="d1"><path d="M-40 430C140 360 260 500 420 420S680 300 840 360" stroke="#9DB2F5" stroke-opacity="0.55"/></g><g class="d2"><path d="M-40 380C120 300 280 440 440 360S700 240 840 300" stroke="#4C6FF0" stroke-opacity="0.7"/><path class="co" d="M-40 280C180 200 320 330 480 260S720 150 840 200" stroke="#FFFFFF" stroke-opacity="0.75"/></g><g class="d3"><path d="M-40 330C160 250 300 390 460 310S720 190 840 250" stroke="#9DB2F5" stroke-opacity="0.4"/><path d="M-40 480C180 420 300 560 480 480S700 380 840 430" stroke="#4C6FF0" stroke-opacity="0.5"/></g></svg></div>
+    <i class="sp" style="--x:8%;--b:6%;--c:#9DB2F5;--s:5px;--d:20s;--l:-2s;--dx:60px"></i><i class="sp" style="--x:22%;--b:2%;--c:#FFFFFF;--s:4px;--d:26s;--l:-11s;--dx:-50px"></i><i class="sp" style="--x:36%;--b:10%;--c:#9DB2F5;--s:6px;--d:23s;--l:-6s;--dx:80px"></i><i class="sp" style="--x:48%;--b:4%;--c:#9DB2F5;--s:4px;--d:29s;--l:-17s;--dx:-70px"></i><i class="sp" style="--x:60%;--b:0%;--c:#FFFFFF;--s:5px;--d:24s;--l:-9s;--dx:55px"></i><i class="sp" style="--x:72%;--b:8%;--c:#9DB2F5;--s:4px;--d:27s;--l:-20s;--dx:-60px"></i><i class="sp" style="--x:84%;--b:3%;--c:#9DB2F5;--s:6px;--d:21s;--l:-4s;--dx:70px"></i><i class="sp" style="--x:92%;--b:12%;--c:#FFFFFF;--s:4px;--d:31s;--l:-14s;--dx:-45px"></i><i class="sp" style="--x:30%;--b:20%;--c:#9DB2F5;--s:3px;--d:25s;--l:-22s;--dx:50px"></i><i class="sp" style="--x:66%;--b:16%;--c:#9DB2F5;--s:3px;--d:28s;--l:-1s;--dx:-55px"></i>
+    <div class="emb"><div class="emb-in"><svg viewBox="0 0 120 120" role="img" aria-label="Selo BREEZY 7 Years, marcas em movimento"><defs><path id="embc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#14171C" fill-opacity=".55" stroke="#9DB2F5" stroke-opacity=".5"/><circle cx="60" cy="60" r="31" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1"/><g class="rg"><text font-family="Syne,sans-serif" font-weight="700" font-size="8.5" fill="#9DB2F5"><textPath href="#embc" textLength="284" lengthAdjust="spacing">BREEZY · 7 YEARS · MARCAS EM MOVIMENTO ·</textPath></text></g><text x="60" y="71" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="32" fill="#FFFFFF">7</text></svg></div></div>
   </div>
   <div class="wrap">
     <span class="tag">7 Years · João Pessoa, PB</span>
@@ -205,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:2.25rem 0 calc(2.25rem + env(saf
     <div class="acts">
       <a class="btn" href="https://wa.me/5583996679248?text=Ol%C3%A1%2C%20BREEZY!%20Li%20a%20hist%C3%B3ria%20de%20voc%C3%AAs%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Conversar no WhatsApp</a>
       <a class="btn2" href="https://wa.me/5583996679248?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Programa%20Do%20Freezy%20ao%20Breezy%20para%20profissionais%20em%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener">Conhecer o programa Do Freezy ao Breezy</a>
-      <a class="go" href="/#linhas">Ver os pacotes Start, Pattern e Flow →</a>
+      <a class="go" href="/#linhas">Ver os pacotes Start, Partner e Flow →</a>
     </div>
   </div>
 </section>
@@ -217,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:2.25rem 0 calc(2.25rem + env(saf
     <span>Media Martech Agency · João Pessoa, PB · 7 Years</span>
     <nav aria-label="Rodapé">
       <a href="/historia">História</a>
-      <a href="https://instagram.com/breezycrew" target="_blank" rel="noopener">@breezycrew</a>
+      <a href="https://instagram.com/breezy.crew" target="_blank" rel="noopener">@breezy.crew</a>
       <a href="https://wa.me/5583996679248?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Programa%20Do%20Freezy%20ao%20Breezy%20para%20profissionais%20em%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener">Programa Do Freezy ao Breezy</a>
     </nav>
   </div>
@@ -237,6 +253,15 @@ h.addEventListener("pointerleave",()=>{tx=ty=0;go()});
 if(location.hash)setTimeout(clean,1200);
 document.addEventListener("click",e=>{if(e.target.closest("a[href^='#'],a[href^='/#']"))setTimeout(clean,1200)});
 })();
+</script>
+<script>
+(()=>{const m=document.getElementById("menu"),o=document.getElementById("menu-open");
+const c=()=>{if(!m.open)return;m.close();document.body.style.overflow="";o.setAttribute("aria-expanded","false")};
+o.onclick=()=>{m.showModal();document.body.style.overflow="hidden";o.setAttribute("aria-expanded","true")};
+document.getElementById("menu-close").onclick=c;
+m.addEventListener("click",e=>{if(e.target===m||e.target.closest("a"))c()});
+m.addEventListener("cancel",e=>{e.preventDefault();c()});
+matchMedia("(min-width:861px)").addEventListener("change",c);})();
 </script>
 </body>
 </html>
